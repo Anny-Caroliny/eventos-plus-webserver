@@ -14,14 +14,12 @@ module.exports = {
       directory: path.join("./src/database/migrations")
     },
     useNullAsDefault: true
-},
-
+  },
   production: {
     client: 'pg',
     connection: {
-      database: process.env.DATABASE,
-      user: process.env.DATABASE_USER,
-      password: process.env.DATABASE_PASSWORD
+      connectionString: process.env.PROD_DB,
+      ssl: { rejectUnauthorized: false }
     },
 
     migrations: {
